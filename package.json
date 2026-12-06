@@ -1,0 +1,30 @@
+{
+  "name": "exp-dex",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@orderly.network/i18n": "^3.4.2",
+    "@orderly.network/react-app": "^3.4.2",
+    "@orderly.network/trading": "^3.4.2",
+    "@orderly.network/types": "^3.4.2",
+    "@orderly.network/ui": "^3.4.2",
+    "@orderly.network/wallet-connector": "^3.4.2",
+    "next": "15.4.8",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "eslint": "^9",
+    "eslint-config-next": "15.4.6",
+    "typescript": "^5"
+  }
+}
