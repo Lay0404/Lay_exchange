@@ -1,21 +1,10 @@
-"use client";
+import PerpetualView from "./view";
 
-import { TradingPage } from "@orderly.network/trading";
+type Props = {
+  params: Promise<{ symbol: string }>;
+};
 
-export default function PerpetualPage({ params }: { params: { symbol: string } }) {
-  return (
-    <main className="exp-shell">
-      <header className="exp-header">
-        <a className="exp-brand" href="/">EXP</a>
-        <span className="exp-network">ORDERLY TESTNET</span>
-        <span className="exp-header-note">PERPETUALS</span>
-      </header>
-      <section className="exp-trading">
-        <TradingPage
-          symbol={params.symbol || "PERP_ETH_USDC"}
-          tradingViewConfig={{ library_path: "" }}
-        />
-      </section>
-    </main>
-  );
+export default async function PerpetualPage({ params }: Props) {
+  const { symbol } = await params;
+  return <PerpetualView symbol={symbol || "PERP_ETH_USDC"} />;
 }
