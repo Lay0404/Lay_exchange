@@ -1,6 +1,7 @@
 "use client";
 
-import { TradingPage } from "@orderly.network/trading";
+import { TradingPage, TradingFeatures } from "@orderly.network/trading";
+import LightweightChart from "./LightweightChart";
 
 export default function PerpetualView({ symbol }: { symbol: string }) {
   return (
@@ -14,6 +15,9 @@ export default function PerpetualView({ symbol }: { symbol: string }) {
         <TradingPage
           symbol={symbol}
           tradingViewConfig={{ library_path: "" }}
+          overrideFeatures={{
+            [TradingFeatures.Kline]: <LightweightChart symbol={symbol} />,
+          }}
         />
       </section>
     </main>
