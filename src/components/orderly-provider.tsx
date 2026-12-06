@@ -28,7 +28,7 @@ export function OrderlyProvider({ children }: { children: ReactNode }) {
           appMetadata: {
             name: "EXP DEX",
             description: "EXP Perpetual Trading",
-            icon: "",
+            icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="100%" height="100%"><rect width="64" height="64" rx="14" fill="#111827"/><text x="32" y="42" font-size="30" font-family="Arial,sans-serif" font-weight="700" text-anchor="middle" fill="#ffffff">E</text></svg>',
             explore: "https://github.com/Lay0404/Lay_exchange",
           },
           connect: { autoConnectLastWallet: true },
