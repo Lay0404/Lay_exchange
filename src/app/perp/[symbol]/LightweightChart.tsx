@@ -32,8 +32,8 @@ export default function LightweightChart({ symbol }: { symbol: string }) {
     if (!container) return;
 
     const chart = createChart(container, {
-      width: container.clientWidth,
-      height: 440,
+      width: Math.max(320, container.clientWidth),
+      height: Math.max(320, container.clientHeight || 440),
       layout: {
         background: { color: "#080c17" },
         textColor: "#94a3b8",
@@ -66,7 +66,10 @@ export default function LightweightChart({ symbol }: { symbol: string }) {
     const resizeObserver = new ResizeObserver((entries) => {
       const entry = entries[0];
       if (entry) {
-        chart.applyOptions({ width: Math.max(320, Math.floor(entry.contentRect.width)) });
+        chart.applyOptions({
+          width: Math.max(320, Math.floor(entry.contentRect.width)),
+          height: Math.max(320, Math.floor(entry.contentRect.height)),
+        });
       }
     });
     resizeObserver.observe(container);
@@ -86,7 +89,8 @@ export default function LightweightChart({ symbol }: { symbol: string }) {
 
     const to = Math.floor(Date.now() / 1000);
     const from = to - 7 * 24 * 60 * 60;
-    const url = `${apiBaseUrl}/tv/history?symbol=${encodeURIComponent(symbol)}&resolution=60&from=${from}&to=${to}`;
+    const base = String(apiBaseUrl).replace(/\/$/, "");
+    const url = `${base}/tv/history?symbol=${encodeURIComponent(symbol)}&resolution=60&from=${from}&to=${to}`;
 
     fetch(url, { signal: controller.signal })
       .then(async (response) => {
@@ -94,11 +98,11 @@ export default function LightweightChart({ symbol }: { symbol: string }) {
         return (await response.json()) as Klines;
       })
       .then((data) => {
-        if (!Array.isArray(data.t) || !Array.isArray(data.o)) {
+        if (!Array.isArray(data.a) || !Array.isArray(data.t) || data.a.length === 0) {
           throw new Error("目前沒有可用的 K 線資料");
         }
-        const candles: SeriesDataItemTypeMap["Candlestick"][] = data.t.map((time, index) => ({
-          time: time as UTCTimestamp,
+        const candles: SeriesDataItemTypeMap["Candlestick"][] = data.a.map((_, index) => ({
+          time: data.t[index] as UTCTimestamp,
           open: data.o[index],
           high: data.h[index],
           low: data.l[index],
