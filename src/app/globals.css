@@ -1,0 +1,33 @@
+@import "@orderly.network/ui/dist/styles.css";
+
+:root {
+  color-scheme: dark;
+  --oui-font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  --oui-color-primary: 34 197 94;
+  --oui-color-primary-light: 74 222 128;
+  --oui-color-primary-darken: 22 163 74;
+  --oui-color-link: 74 222 128;
+  --oui-color-base-1: 71 85 105;
+  --oui-color-base-2: 51 65 85;
+  --oui-color-base-3: 51 65 85;
+  --oui-color-base-4: 30 41 59;
+  --oui-color-base-5: 30 41 59;
+  --oui-color-base-6: 15 23 42;
+  --oui-color-base-7: 15 23 42;
+  --oui-color-base-8: 10 15 28;
+  --oui-color-base-9: 8 12 23;
+  --oui-color-base-10: 5 8 16;
+  --oui-color-base-foreground: 241 245 249;
+  --oui-color-line: 148 163 184;
+  --oui-color-trading-profit: 34 197 94;
+  --oui-color-trading-loss: 239 68 68;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: #080c17; color: #f1f5f9; }
+body { font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+.exp-shell { min-height: 100vh; background: #080c17; }
+.exp-header { height: 64px; display: flex; align-items: center; gap: 22px; padding: 0 24px; border-bottom: 1px solid #1e293b; background: #0b1220; }
+.exp-brand { color: #4ade80; font-weight: 900; font-size: 24px; letter-spacing: .12em; text-decoration: none; }
+.exp-network { color: #4ade80; border: 1px solid #166534; border-radius: 4px; padding: 5px 8px; font-size: 10px; letter-spacing: .12em; }
+.exp-header-note { color: #94a3b8; font-size: 11px; letter-spacing: .18em; }
+.exp-trading { min-height: calc(100vh - 64px); }
